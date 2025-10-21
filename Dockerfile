@@ -16,5 +16,8 @@ COPY . .
 # 6. Set PYTHONPATH to include /app
 ENV PYTHONPATH=/app
 
-# 7. Default command
-CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+# 7. Expose FastAPI port
+EXPOSE 8000
+
+# 8. Default command
+CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000", "--reload"]
